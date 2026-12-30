@@ -1,0 +1,20 @@
+.review-link { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 .5rem; color: var(--muted); font-size: .81rem; }
+.review figure { margin: 0; }
+.review figcaption { font-size: .81rem; line-height: 1.7; }
+.trace { color: #ff9c68; margin-top: .8rem; font-size: .82rem; }
+.trace + .trace { color: #bfd0e6; }
+.trace strong, .review p strong { font-weight: 550; }
+.trace svg { width: 100%; height: clamp(3rem, 10dvh, 5.4rem); margin-top: .3rem; background: var(--input); border-radius: .3rem; }
+.cursor-controls { display: flex; align-items: center; gap: .5rem; margin-block: .45rem; }
+.cursor-controls input { flex: 1; min-width: 0; margin: 0; accent-color: var(--accent); height: 2rem; cursor: pointer; }
+.cursor-controls button { color: var(--text); background: var(--input); }
+.cursor-controls button:disabled { opacity: .4; cursor: default; }
+.review table { font-size: .84rem; overflow-wrap: anywhere; }
+.review :is(th,td) { padding-block: .4rem; border-bottom: 1px solid var(--line); }
+.review :is(td, th:not(:first-child)) { text-align: end; padding-inline-start: .4rem; }
+.review td:first-of-type, .review p strong { color: var(--text); font-weight: 590; }
+.review p { margin-top: .6rem; }
+.review .review-link { border-top: 1px solid var(--line); padding-top: .45rem; }
+@media (max-width: 30rem) {
+  .review :is(table, th, p), .review-link, .review-link .link { font-size: .76rem; }
+}

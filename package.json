@@ -1,0 +1,31 @@
+{
+  "name": "brakelab-cp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node --test tests/toolbox.browser.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/notices.mjs",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
