@@ -8,7 +8,7 @@ import { axleKeys, calculate, CP_UNIT, exampleProject, fields, LIMIT, numberText
 import { displayFields, exportCsv, fieldUnit, exampleSources, labels, loadRecords, storeRecords, validated } from './project.ts'
 import { Dialog, Reset, SampleEditor, SaveRecord } from './Dialogs.tsx'
 import { BrakeIllustration } from './BrakeIllustration.tsx'
-import { GuideDetail, guideTitles, TestBrief, type GuideTopic } from './CpGuide.tsx'
+import { CpBriefs, GuideDetail, guideTitles, type GuideTopic } from './CpGuide.tsx'
 import { SampleReview } from './SampleReview.tsx'
 
 type Popup = GuideTopic | 'review' | 'reset' | 'save' | 'samples' | 'example' | null
@@ -142,7 +142,7 @@ export function CpCalculator({ project, setProject }: {
       </div>
       <div className="cp-overview panel">
         <Instrument result={result} />
-        <TestBrief />
+        <CpBriefs />
       </div>
       <form aria-label="制动系统参数" noValidate onSubmit={e => { e.preventDefault(); check() }}>
         <div className="panels">

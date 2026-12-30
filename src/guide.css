@@ -22,7 +22,7 @@
 .disclosure h3, .guide h3 { font-size: .96rem; font-weight: 570; color: var(--text); margin: 1.2rem 0 .6rem; }
 .disclosure h3:first-child { margin-block-start: 0; }
 .guide .disclosure { border-block-end: 1px solid var(--line); }
-.guide .disclosure:first-of-type { margin-top: .95rem; border-block-start: 1px solid var(--line); }
+.guide .disclosure:first-of-type { border-block-start: 1px solid var(--line); }
 .guide .disclosure summary { min-height: 3.35rem; font-size: .96rem; }
 .guide .test-plan > div + div { margin-top: 1.2rem; }
 .run-card > header { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
@@ -38,13 +38,13 @@
 .drive-steps b { font-weight: 530; color: #ffbb96; }
 .run-goal { padding-block-start: .8rem; border-block-start: 1px solid var(--line); }
 .run-notes { display: none; }
-.test-brief { border-block-start: 1px solid #34373b; background-color: #191b1f; }
-.test-brief summary { padding-inline: clamp(1.6rem, 2.6vw, 2.25rem); gap: .6rem; min-height: 3.2rem; }
-.test-brief summary strong { font-weight: 520; }
-.test-brief summary span { font-size: .81rem; font-weight: 430; color: #acb2bc; margin-inline-start: .45rem; }
-.test-brief summary svg:first-child { color: var(--accent); }
-.test-brief summary svg:last-of-type { margin-inline-start: -.35rem; }
-.test-brief > div { padding: .7rem clamp(1.6rem, 2.6vw, 2.25rem) 1.6rem; }
+.brief { border-block-start: 1px solid #34373b; background-color: #191b1f; }
+.brief summary { padding-inline: clamp(1.6rem, 2.6vw, 2.25rem); gap: .6rem; min-height: 3.2rem; }
+.brief summary strong { font-weight: 520; }
+.brief summary span { font-size: .81rem; font-weight: 430; color: #acb2bc; margin-inline-start: .45rem; }
+.brief summary svg:first-child { color: var(--accent); }
+.brief summary svg:last-of-type { margin-inline-start: -.35rem; }
+.brief > div { padding: .7rem clamp(1.6rem, 2.6vw, 2.25rem) 1.6rem; }
 .test-brief .test-plan { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); }
 .test-brief .test-plan > div { min-width: 0; }
 .signal-example { margin: .7rem 0 1rem; padding: .75rem 1rem; background: var(--input); border: 1px solid #33363b; border-radius: .5rem; font-size: .775rem; }
@@ -82,12 +82,12 @@
 }
 @media (max-width: 55rem) {
   .test-brief .test-plan { grid-template-columns: 1fr; gap: 1.3rem; }
-  .test-brief summary, .test-brief > div { padding-inline: var(--pad); }
+  .brief summary, .brief > div { padding-inline: var(--pad); }
 }
 @media (max-width: 36rem) {
-  .test-brief summary { flex-wrap: wrap; gap: .3rem .52rem; padding-block: .72rem; font-size: .83rem; }
-  .test-brief summary span { margin: 0 0 0 1.62rem; font-size: .75rem; flex-basis: 100%; }
-  .test-brief > div, .guide { font-size: .84rem; }
+  .brief summary { flex-wrap: wrap; gap: .3rem .52rem; padding-block: .72rem; font-size: .83rem; }
+  .brief summary span { margin: 0 0 0 1.62rem; font-size: .75rem; flex-basis: 100%; }
+  .brief > div, .guide { font-size: .84rem; }
   .signal-example { padding: .65rem .75rem; font-size: .73rem; }
   .guide .disclosure summary { font-size: .88rem; }
   .worked-example { padding: .8rem; }
@@ -111,7 +111,7 @@
     --green: #165340;
     --rear: #243e5b;
     --input: #fff;
-    & :is(.masthead, .heading, .instrument, main > form, .test-brief > summary, .run-card button, [role='status']) { display: none; }
+    & :is(.masthead, .heading, .cp-overview > :not(.test-brief), main > form, .test-brief > summary, .run-card button, [role='status']) { display: none; }
     & :is(body, main.wrap, .cp-overview, .test-brief, .test-brief > div) { margin: 0; padding: 0; min-height: 0; width: 100%; border: none; background: white; overflow: visible; }
     & .run-card { font-size: 10pt; color: #121212; }
     & .run-card h2 { font-size: 16pt; }

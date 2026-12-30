@@ -1,4 +1,4 @@
-import { ChevronRight, ClipboardList, Printer } from 'lucide-react'
+import { BookOpen, ChevronRight, ClipboardList, Printer } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { CP_UNIT, G, LIMIT, type AccelUnit, type Project, type Result } from './calculate.ts'
 import { exampleSources } from './project.ts'
@@ -16,6 +16,16 @@ function Disclosure({ title, children }: { title: string; children: ReactNode })
     <summary><ChevronRight />{title}</summary>
     <div>{children}</div>
   </details>
+}
+
+const introTitle = 'CP 定义与意义'
+
+function CpIntro() {
+  return <>
+    <p><strong>定义：</strong>CP（{CP_UNIT}）= 轮端制动力矩 ÷ 制动压力。相同压力下，CP 越大，制动力矩越大。</p>
+    <p><strong>示例：</strong>整车 CP 为 75 {CP_UNIT}，主缸压力为 20 bar 时，四轮总制动力矩为 75 × 20 = 1500 N·m。</p>
+    <p><strong>用途：</strong>等压时，前后轴 CP 占比反映力矩分配。对比实测与理论 CP，可判断制动输出是否符合设计预期。</p>
+  </>
 }
 
 function WindowGuide() {
@@ -47,8 +57,10 @@ function TestPlan({ printable = false }: { printable?: boolean }) {
       <div>
         <h3>试车员</h3>
         <ol className="drive-steps">
+          <li><strong>每趟试验前｜检查制动盘初温</strong>
+            <p>逐轮测量并记录盘温。任一轮不在规定范围内，按规程调温并复测，达标后再试。</p></li>
           <li><strong>起步前｜检查车辆</strong>
-            <p>核对空载状态、胎压、制动器初温和制动功能。约定口令、制动点和退出路线。</p></li>
+            <p>核对空载状态、胎压和制动功能。约定口令、制动点和退出路线。</p></li>
           <li><strong>D 挡直线加速至约 65 km/h，松油门</strong>
             <p><b>仅当车型说明和试验规程均允许行驶中切入 N 挡</b>，才可挂 N 挡并确认动力脱开。否则用批准的试验挡位或模式。</p></li>
           <li><strong>约 60 km/h｜平顺踩至 0.3 g</strong>
@@ -71,17 +83,24 @@ function TestPlan({ printable = false }: { printable?: boolean }) {
     {printable && <div className="run-notes">
       <h3>现场记录</h3>
       <p>日期 / 车号：__________________　趟次：________　驾驶员 / 采集员：__________________</p>
-      <p>实际挡位 / 模式：____________　起制动 / 释放：________ / ________ km/h　初温：________ °C</p>
+      <p>制动盘初温（°C）：左前 ______　右前 ______　左后 ______　右后 ______　允许范围 ______ 至 ______</p>
+      <p>实际挡位 / 模式：____________　起制动 / 释放：________ / ________ km/h</p>
       <p>取数区间：________ 至 ________ km/h　原始文件 / 异常记录：____________________________</p>
     </div>}
   </section>
 }
 
-export function TestBrief() {
-  return <details className="test-brief disclosure">
-    <summary><ClipboardList /><strong>试验工况与采集方法</strong><ChevronRight /><span>示例：60 → 20 km/h · 0.3 g 定深度制动</span></summary>
-    <div><TestPlan printable /></div>
-  </details>
+export function CpBriefs() {
+  return <>
+    <details className="brief disclosure">
+      <summary><BookOpen /><strong>{introTitle}</strong><ChevronRight /><span>每 1 bar 制动压力能产生多大力矩？</span></summary>
+      <div><CpIntro /></div>
+    </details>
+    <details className="brief test-brief disclosure">
+      <summary><ClipboardList /><strong>试验工况与采集方法</strong><ChevronRight /><span>示例：60 → 20 km/h · 0.3 g 定深度制动</span></summary>
+      <div><TestPlan printable /></div>
+    </details>
+  </>
 }
 
 // Keep the example, placeholder and worked averages in the selected unit.
@@ -134,7 +153,7 @@ const guides = { theory: TheoryGuide, vehicle: VehicleGuide, axles: AxleGuide }
 
 export function GuideOverview() {
   return <div className="guide">
-    <p>CP：每 1 bar 制动压力产生的轮端制动力矩（{CP_UNIT}）。</p>
+    <Disclosure title={introTitle}><CpIntro /></Disclosure>
     <Disclosure title="试验工况与采集方法"><TestPlan /></Disclosure>
     <Disclosure title={guideTitles.theory}><TheoryGuide /></Disclosure>
     <Disclosure title={guideTitles.vehicle}><VehicleGuide /></Disclosure>
